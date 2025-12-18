@@ -1,0 +1,7 @@
+{
+  "name": "proyectoValidacion",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

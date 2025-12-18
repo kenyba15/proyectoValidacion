@@ -17,11 +17,51 @@
   font-size: 16px;
   line-height: 22px;
 
-  color: #8c8c8c;
+  color: #000000;
 
   margin: 0;
 }
 
 #container a {
   text-decoration: none;
+}
+// Fondo de la página
+.background-soft {
+  --background: #059dde;
+}
+
+.container-full {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  height: 100%;           
+  padding: 20px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 450px; 
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  background: #ccd5d0;
+}
+
+
+.error-zone {
+  color: var(--ion-color-danger);
+  font-size: 1rem;
+  margin: -10px 0 15px 5px;
+}
+
+.main-button {
+  --border-radius: 12px;
+  height: 50px;
+  font-weight: bold;
+}
+
+.titulo-registro {
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 10px;
 }

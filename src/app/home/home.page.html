@@ -1,20 +1,51 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="background-soft">
+  <div class="container-full">
+    
+    <ion-card class="form-card ion-no-margin">
+      <ion-card-header class="ion-text-center">
+        <ion-icon name="person-add" size="large" color="primary"></ion-icon>
+        <ion-card-title class="titulo-registro">Registro de Usuario</ion-card-title>
+      </ion-card-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+      <ion-card-content>
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+          
+          <ion-item fill="outline" mode="md" class="ion-margin-bottom">
+            <ion-label position="floating">Nombre Completo</ion-label>
+            <ion-input formControlName="nombre"></ion-input>
+          </ion-item>
+          <div class="error-zone" *ngIf="registerForm.get('nombre')?.touched && registerForm.get('nombre')?.invalid">
+            <small>Mínimo 3 caracteres.</small>
+          </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+          <ion-item fill="outline" mode="md" class="ion-margin-bottom">
+            <ion-label position="floating">Teléfono (10 dígitos)</ion-label>
+            <ion-input 
+              formControlName="telefono" 
+              type="tel" 
+              maxlength="10" 
+              (keydown)="blockLetters($event)">
+            </ion-input>
+          </ion-item>
+          <div class="error-zone" *ngIf="registerForm.get('telefono')?.touched && registerForm.get('telefono')?.invalid">
+            <small>Solo números (10 dígitos).</small>
+          </div>
+
+          <ion-item fill="outline" mode="md" class="ion-margin-bottom">
+            <ion-label position="stacked">Fecha de Nacimiento</ion-label>
+            <ion-input formControlName="fechaNacimiento" type="date"></ion-input>
+          </ion-item>
+          <div class="error-zone" *ngIf="registerForm.get('fechaNacimiento')?.touched && registerForm.get('fechaNacimiento')?.invalid">
+            <small>Fecha requerida.</small>
+          </div>
+
+          <ion-button expand="block" type="submit" [disabled]="registerForm.invalid" class="ion-margin-top main-button">
+            CREAR CUENTA
+          </ion-button>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+
   </div>
 </ion-content>
